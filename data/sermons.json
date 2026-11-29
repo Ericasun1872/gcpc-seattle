@@ -4,8 +4,14 @@
   "playlistId": "UUjffs0ZHxlv9bitLbmEolVQ",
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-11-25T15:44:04Z",
+  "fetchedAt": "2026-11-29T14:21:32Z",
   "videos": [
+    {
+      "id": "YKy8jDz_-QI",
+      "title": "주께 감사하라, 그의 인자하심이 영원함이로다ㅣ시편 136:1-16ㅣ시애틀주은혜교회",
+      "date": "2026-11-28",
+      "url": "https://www.youtube.com/watch?v=YKy8jDz_-QI"
+    },
     {
       "id": "wMB7QvcY84E",
       "title": "사마리아 나병환자의 감사ㅣ누가복음 17:11-19ㅣ시애틀주은혜교회",
@@ -89,12 +95,6 @@
       "title": "9/20/26 창립감사예배 설교중에서..",
       "date": "2026-09-22",
       "url": "https://www.youtube.com/watch?v=sAJFLTDtfIg"
-    },
-    {
-      "id": "dETW0EK2L5c",
-      "title": "시애틀 주은혜교회 중심구절 (고린도전서 15:10)",
-      "date": "2026-09-21",
-      "url": "https://www.youtube.com/watch?v=dETW0EK2L5c"
     }
   ]
 }
