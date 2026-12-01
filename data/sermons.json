@@ -4,8 +4,14 @@
   "playlistId": "UUjffs0ZHxlv9bitLbmEolVQ",
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-11-29T14:21:32Z",
+  "fetchedAt": "2026-12-01T23:58:27Z",
   "videos": [
+    {
+      "id": "kwEzCXrs5Ic",
+      "title": "깨어 있으라ㅣ 마태복음 25: 1-13ㅣ시애틀주은혜교회",
+      "date": "2026-12-01",
+      "url": "https://www.youtube.com/watch?v=kwEzCXrs5Ic"
+    },
     {
       "id": "YKy8jDz_-QI",
       "title": "주께 감사하라, 그의 인자하심이 영원함이로다ㅣ시편 136:1-16ㅣ시애틀주은혜교회",
@@ -89,12 +95,6 @@
       "title": "작은 능력으로도 끝까지 충성한 교회, 빌라델비아 교회ㅣ요한계시록 3:7-13ㅣ성낙규목사",
       "date": "2026-09-28",
       "url": "https://www.youtube.com/watch?v=53AmGFNR8Ug"
-    },
-    {
-      "id": "sAJFLTDtfIg",
-      "title": "9/20/26 창립감사예배 설교중에서..",
-      "date": "2026-09-22",
-      "url": "https://www.youtube.com/watch?v=sAJFLTDtfIg"
     }
   ]
 }
