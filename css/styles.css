@@ -721,7 +721,8 @@ html[data-season="winter"] .season-caption {
   max-width: 44rem;
 }
 
-.notice-list:has(.notice-card-bulletin) {
+.notice-list:has(.notice-card-bulletin),
+.notice-list:has(.bulletin-archive) {
   max-width: 54rem;
 }
 
@@ -816,7 +817,170 @@ html[data-season="winter"] .season-caption {
   margin: 1rem 0 0;
 }
 
+.notice-featured-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.85rem;
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.notice-featured-label a {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.notice-card-current {
+  border-color: rgba(196, 154, 98, 0.45);
+}
+
+.bulletin-archive,
+.bulletin-archive-issue {
+  scroll-margin-top: calc(var(--header-h) + 0.85rem);
+}
+
+.bulletin-archive {
+  margin-top: 0.35rem;
+}
+
+.bulletin-archive > h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--title-gothic);
+  font-weight: 800;
+  font-size: 1.45rem;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+}
+
+.bulletin-archive-lede {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.bulletin-archive-year {
+  margin: 0 0 0.85rem;
+  background: transparent;
+}
+
+.bulletin-archive-year > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.15rem 0 0.45rem;
+  font-family: var(--title-gothic);
+  font-weight: 800;
+  font-size: 1.12rem;
+  color: var(--navy);
+}
+
+.bulletin-archive summary {
+  list-style: none;
+}
+
+.bulletin-archive summary::marker {
+  content: "";
+}
+
+.bulletin-archive-year > summary::-webkit-details-marker,
+.bulletin-archive-month > summary::-webkit-details-marker,
+.bulletin-archive-issue > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bulletin-archive-year > summary::after,
+.bulletin-archive-month > summary::after,
+.bulletin-archive-issue > summary::after {
+  content: "▸";
+  color: var(--gold);
+  font-weight: 700;
+  margin-left: auto;
+}
+
+.bulletin-archive-year[open] > summary::after,
+.bulletin-archive-month[open] > summary::after,
+.bulletin-archive-issue[open] > summary::after {
+  content: "▾";
+}
+
+.bulletin-archive-month {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 0 0 0.7rem;
+  overflow: hidden;
+}
+
+.bulletin-archive-month > summary,
+.bulletin-archive-issue > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 0.8rem;
+  padding: 0.85rem 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.bulletin-archive-month > summary:focus-visible,
+.bulletin-archive-issue > summary:focus-visible,
+.bulletin-archive-year > summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.bulletin-archive-count {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.88rem;
+  letter-spacing: 0;
+}
+
+.bulletin-archive-month-body {
+  padding: 0 0.7rem 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.bulletin-archive-issue {
+  border-bottom: 1px solid var(--line);
+}
+
+.bulletin-archive-issue:last-child {
+  border-bottom: 0;
+}
+
+.bulletin-archive-issue > summary {
+  padding: 0.75rem 0.4rem;
+  font-weight: 650;
+}
+
+.bulletin-archive-issue-date {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.bulletin-archive-issue .notice-card-nested {
+  margin: 0 0 0.85rem;
+  box-shadow: none;
+}
+
 .bulletin {
+
   display: grid;
   gap: 1.15rem;
 }
