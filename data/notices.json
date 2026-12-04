@@ -2,7 +2,118 @@
   "_readme": "Pastor/admin posts only: 공지 (notice), 주보 (bulletin), 행사 (event). No write form, login, comments, or member posting. Add objects to notices[]. Do not invent church news. Fields: category (notice|bulletin|event), date (YYYY-MM-DD), titleKo, titleEn, bodyKo, bodyEn. Optional bulletin object renders a typed front/back 주보 (no phone photos). Optional: image or images[] (site-relative img/... jpg/png/webp/gif, with altKo/altEn) for later clean scans only. Optional link (http/https only; Kakao only if the church provides a URL), linkLabelKo, linkLabelEn. Set sample to true only for how-to cards.",
   "notices": [
     {
+      "id": "bulletin-2026-11-29",
+      "category": "bulletin",
+      "date": "2026-11-29",
+      "titleKo": "제12호 주보 · 대강절",
+      "titleEn": "Issue 12 · Advent",
+      "bodyKo": "제 12호 · 2026년 11월 29일\n시애틀 주은혜교회\nGrace Community Presbyterian Church\n대강절 / Advent\nWORSHIP · PRAYER · WORD · COMMUNITY · MISSION\n\n인자가 구름을 타고 능력과 큰 영광으로 오는 것을 볼 것이니라\n누가복음 21:27\n\n예배 순서\n찬양과 기도 / Worship & Prayer\n사도신경 / Apostles’ Creed\n찬송 (393장) / Hymn (No. 393)\n기도 (장선진 집사) / Prayer (Jang Sunjin)\n말씀 / Sermon\n찬양: 주님 다시 오실 때까지 / Until the Lord Comes Again\n봉헌기도와 축도 / Offering Prayer & Benediction\n\n오늘의 말씀\n깨어 있으라\n마태복음 25:1–13\n\nSenior Pastor | Nakkyu Sung\nTO GOD BE THE GLORY\n\n교회 소식\n오늘 처음 오신 분들을 주님의 이름으로 환영합니다.\n다음 주일부터 (12.6) Renew Church 본당에서 예배 드리게 됩니다. (오후 1시, 성찬식이 있습니다)\n예배 안내: 성탄주일(12월 20일) 특별찬송, 남성중창. 송구영신예배(12월 31일) 8시, 소예배실\n교인등록 카드가 준비되어 있습니다. 작성해 주시기 바랍니다.\n심방신청을 받습니다. (성낙규 목사 425-275-6308)\n주일 예배 후에 친교로 섬겨 주실 분들은 신청해 주시기 바랍니다. (문의: 윤진희 권사)\n\n다음주 기도 (12.6)\n김애나 권사\n\n예배 시간\n주일예배 주일 오후 1시\n금요기도회 매주 금요일 오후 7:30\n\n중보기도제목\n주은혜 교회가 하나님께서 기뻐하시는 모습으로 잘 세워져 나갈 수 있도록,\n교육부가 잘 세워져서 다음세대를 준비할 수 있도록\n교회의 필요들을 채워 주시도록,\n\n교회 안내\n2721 164th St. SW, Lynnwood, WA 98037\n425-275-6308\ngcpc.seattle@gmail.com\n시애틀 주은혜교회 gcpc.seattle",
+      "bodyEn": "Issue 12 · November 29, 2026\n시애틀 주은혜교회\nGrace Community Presbyterian Church\n대강절 / Advent\nWORSHIP · PRAYER · WORD · COMMUNITY · MISSION\n\n인자가 구름을 타고 능력과 큰 영광으로 오는 것을 볼 것이니라\nLuke 21:27\n\nOrder of worship\n찬양과 기도 / Worship & Prayer\n사도신경 / Apostles’ Creed\n찬송 (393장) / Hymn (No. 393)\n기도 (장선진 집사) / Prayer (Jang Sunjin)\n말씀 / Sermon\n찬양: 주님 다시 오실 때까지 / Until the Lord Comes Again\n봉헌기도와 축도 / Offering Prayer & Benediction\n\nToday’s Word\n깨어 있으라\nMatthew 25:1–13\n\nSenior Pastor | Nakkyu Sung\nTO GOD BE THE GLORY\n\nCHURCH NEWS\nWe welcome those visiting for the first time in the Lord’s name.\nFrom next Sunday (December 6), we will worship in the Renew Church 본당 (1:00 p.m., Communion).\nWorship notes: Christmas Sunday (December 20) — special hymn, men’s chorus. 송구영신예배 (December 31) — 8:00 p.m., 소예배실.\nMembership registration cards are ready. Please fill one out.\nWe are receiving 심방 requests. (Pastor Nakkyu Sung, 425-275-6308)\nThose who can serve fellowship after Sunday worship, please sign up. (Contact: 윤진희 권사)\n\nNext week’s prayer (12.6)\n김애나 권사\n\nWORSHIP SCHEDULE\nSunday worship: Sunday 1:00 p.m.\nFriday prayer: Friday 7:30 p.m.\n\nPRAYER REQUEST\nThat 주은혜 Church would be built in a way that pleases God,\nThat the education ministry would be established to prepare the next generation,\nThat the church’s needs would be provided,\n\nCONTACT US\n2721 164th St. SW, Lynnwood, WA 98037\n425-275-6308\ngcpc.seattle@gmail.com\n시애틀 주은혜교회 gcpc.seattle",
+      "bulletin": {
+        "issueKo": "제 12호",
+        "issueEn": "Issue 12",
+        "dateKo": "2026년 11월 29일",
+        "dateEn": "November 29, 2026",
+        "churchKo": "시애틀 주은혜교회",
+        "churchEn": "Grace Community Presbyterian Church",
+        "occasionKo": "대강절",
+        "occasionEn": "Advent",
+        "pillars": ["WORSHIP", "PRAYER", "WORD", "COMMUNITY", "MISSION"],
+        "themeKo": "인자가 구름을 타고 능력과 큰 영광으로 오는 것을 볼 것이니라",
+        "themeRefKo": "누가복음 21:27",
+        "themeRefEn": "Luke 21:27",
+        "orderTitleKo": "예배 순서",
+        "orderTitleEn": "Order of worship",
+        "order": [
+          { "ko": "찬양과 기도", "en": "Worship & Prayer" },
+          { "ko": "사도신경", "en": "Apostles’ Creed" },
+          { "ko": "찬송 (393장)", "en": "Hymn (No. 393)" },
+          { "ko": "기도 (장선진 집사)", "en": "Prayer (Jang Sunjin)" },
+          { "ko": "말씀", "en": "Sermon" },
+          { "ko": "찬양: 주님 다시 오실 때까지", "en": "Until the Lord Comes Again" },
+          { "ko": "봉헌기도와 축도", "en": "Offering Prayer & Benediction" }
+        ],
+        "wordTitleKo": "오늘의 말씀",
+        "wordTitleEn": "Today’s Word",
+        "wordKo": "깨어 있으라",
+        "wordRefKo": "마태복음 25:1–13",
+        "wordRefEn": "Matthew 25:1–13",
+        "pastor": "Senior Pastor | Nakkyu Sung",
+        "doxology": "TO GOD BE THE GLORY",
+        "newsTitleKo": "교회 소식",
+        "newsTitleEn": "CHURCH NEWS",
+        "news": [
+          {
+            "ko": "오늘 처음 오신 분들을 주님의 이름으로 환영합니다.",
+            "en": "We welcome those visiting for the first time in the Lord’s name."
+          },
+          {
+            "ko": "다음 주일부터 (12.6) Renew Church 본당에서 예배 드리게 됩니다. (오후 1시, 성찬식이 있습니다)",
+            "en": "From next Sunday (December 6), we will worship in the Renew Church 본당 (1:00 p.m., Communion)."
+          },
+          {
+            "ko": "예배 안내: 성탄주일(12월 20일) 특별찬송, 남성중창. 송구영신예배(12월 31일) 8시, 소예배실",
+            "en": "Worship notes: Christmas Sunday (December 20) — special hymn, men’s chorus. 송구영신예배 (December 31) — 8:00 p.m., 소예배실."
+          },
+          {
+            "ko": "교인등록 카드가 준비되어 있습니다. 작성해 주시기 바랍니다.",
+            "en": "Membership registration cards are ready. Please fill one out."
+          },
+          {
+            "ko": "심방신청을 받습니다. (성낙규 목사 425-275-6308)",
+            "en": "We are receiving 심방 requests. (Pastor Nakkyu Sung, 425-275-6308)"
+          },
+          {
+            "ko": "주일 예배 후에 친교로 섬겨 주실 분들은 신청해 주시기 바랍니다. (문의: 윤진희 권사)",
+            "en": "Those who can serve fellowship after Sunday worship, please sign up. (Contact: 윤진희 권사)"
+          }
+        ],
+        "nextPrayerTitleKo": "다음주 기도 (12.6)",
+        "nextPrayerTitleEn": "Next week’s prayer (12.6)",
+        "nextPrayerName": "김애나 권사",
+        "scheduleTitleKo": "예배 시간",
+        "scheduleTitleEn": "WORSHIP SCHEDULE",
+        "schedule": [
+          {
+            "labelKo": "주일예배",
+            "labelEn": "Sunday worship",
+            "timeKo": "주일 오후 1시",
+            "timeEn": "Sunday 1:00 p.m."
+          },
+          {
+            "labelKo": "금요기도회",
+            "labelEn": "Friday prayer",
+            "timeKo": "매주 금요일 오후 7:30",
+            "timeEn": "Friday 7:30 p.m."
+          }
+        ],
+        "prayerTitleKo": "중보기도제목",
+        "prayerTitleEn": "PRAYER REQUEST",
+        "prayer": [
+          {
+            "ko": "주은혜 교회가 하나님께서 기뻐하시는 모습으로 잘 세워져 나갈 수 있도록,",
+            "en": "That 주은혜 Church would be built in a way that pleases God,"
+          },
+          {
+            "ko": "교육부가 잘 세워져서 다음세대를 준비할 수 있도록",
+            "en": "That the education ministry would be established to prepare the next generation"
+          },
+          {
+            "ko": "교회의 필요들을 채워 주시도록,",
+            "en": "That the church’s needs would be provided,"
+          }
+        ],
+        "contactTitleKo": "교회 안내",
+        "contactTitleEn": "CONTACT US",
+        "address": "2721 164th St. SW, Lynnwood, WA 98037",
+        "phone": "425-275-6308",
+        "email": "gcpc.seattle@gmail.com",
+        "instagram": "시애틀 주은혜교회 gcpc.seattle"
+      }
+    },
+    {
       "id": "bulletin-2026-11-22",
+
       "category": "bulletin",
       "date": "2026-11-22",
       "titleKo": "제11호 주보 · 추수감사주일",
