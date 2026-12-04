@@ -20,7 +20,7 @@ The newest dated 주보 is shown in full as this week’s bulletin. Older 주보
 
 ## Sermons from YouTube
 
-The 설교 page lists recent uploads from [@gcpc.seattle](https://www.youtube.com/@gcpc.seattle). Titles stay in Korean as published. Do not invent sermons.
+The 설교 page lists uploads from the last ~30 days from [@gcpc.seattle](https://www.youtube.com/@gcpc.seattle). Older sermons link to that channel. Titles stay in Korean as published. Do not invent sermons. Do not host video files on this site.
 
 `data/sermons.json` is refreshed by `.github/workflows/refresh-sermons.yml` (daily, or **Actions → Refresh YouTube sermons → Run workflow**). The script reads the public uploads RSS (`playlist_id=UUjffs0ZHxlv9bitLbmEolVQ`). If YouTube’s RSS is down (it often answers 404), it reads the public Videos tab instead. No YouTube API key.
 

@@ -688,6 +688,25 @@ html[data-season="winter"] .season-caption {
   color: var(--ink);
 }
 
+.sermon-archive {
+  margin-top: 1.6rem;
+}
+
+.sermon-archive h3 {
+  font-family: var(--title-gothic);
+  font-size: 1.2rem;
+  margin: 0 0 0.4rem;
+  color: var(--navy);
+}
+
+.sermon-archive p {
+  margin: 0;
+}
+
+.sermon-archive .links-row {
+  margin-top: 0.95rem;
+}
+
 .notice-filters {
   display: flex;
   flex-wrap: wrap;

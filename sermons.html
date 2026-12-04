@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>설교 · Sermons — 시애틀 주은혜교회</title>
-  <meta name="description" content="시애틀 주은혜교회 주일설교. YouTube @gcpc.seattle, 음성 설교 (audio only).">
+  <meta name="description" content="시애틀 주은혜교회 최근 한 달 설교. YouTube @gcpc.seattle, 음성 설교 (audio only).">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="img/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="img/favicon-192.png" type="image/png" sizes="192x192">
@@ -68,8 +68,8 @@
         <p class="kicker">Sermons</p>
         <h1 data-lang="ko">설교</h1>
         <h1 data-lang="en" hidden>Sermons</h1>
-        <p class="lede" data-lang="ko">설교는 유튜브에서 업데이트됩니다. 이 페이지에 파일을 따로 올리지 않습니다. 제목은 채널에 공개된 한글 그대로입니다.</p>
-        <p class="lede" data-lang="en" hidden>Sermons live on YouTube; this site does not host files. Titles stay in Korean as published. English lines mark the date only — we do not invent translations.</p>
+        <p class="lede" data-lang="ko">이 페이지에는 최근 한 달 설교만 올립니다. 영상 파일은 이 사이트에 두지 않습니다. 제목은 채널에 공개된 한글 그대로입니다.</p>
+        <p class="lede" data-lang="en" hidden>This page lists sermons from the last month only. The site does not host video files. Titles stay in Korean as published. English lines mark the date only — we do not invent translations.</p>
       </div>
     </header>
 
@@ -89,11 +89,20 @@
 
     <section class="section">
       <div class="wrap">
-        <h2 data-lang="ko">최근 업로드</h2>
-        <h2 data-lang="en" hidden>Recent uploads</h2>
-        <p class="note" data-lang="ko">목록은 유튜브 @gcpc.seattle에 올라온 최근 영상입니다. 새 업로드는 RSS(또는 채널 Videos 페이지)를 읽어 <code>data/sermons.json</code>에 반영됩니다. 제목은 채널에 공개된 한글 그대로입니다. 설교를 지어내지 않습니다.</p>
-        <p class="note" data-lang="en" hidden>Recent uploads from YouTube @gcpc.seattle. A scheduled Action refreshes <code>data/sermons.json</code> from the public RSS feed (or the Videos tab if RSS is down). Titles stay in Korean as published. We do not invent sermons.</p>
+        <h2 data-lang="ko">최근 한 달</h2>
+        <h2 data-lang="en" hidden>Last month</h2>
+        <p class="note" data-lang="ko">목록은 유튜브 @gcpc.seattle에 올라온 최근 약 30일 영상입니다. 새 업로드는 RSS(또는 채널 Videos 페이지)를 읽어 <code>data/sermons.json</code>에 반영됩니다. 제목은 채널에 공개된 한글 그대로입니다. 설교를 지어내지 않습니다.</p>
+        <p class="note" data-lang="en" hidden>Uploads from YouTube @gcpc.seattle from about the last 30 days. A scheduled Action refreshes <code>data/sermons.json</code> from the public RSS feed (or the Videos tab if RSS is down). Titles stay in Korean as published. We do not invent sermons.</p>
         <div id="sermon-list" class="sermon-list"></div>
+        <aside class="callout sermon-archive">
+          <h3 data-lang="ko">지난 설교</h3>
+          <h3 data-lang="en" hidden>Older sermons</h3>
+          <p data-lang="ko">한 달보다 이전 설교는 이 사이트에 두지 않습니다. 유튜브 채널 <a href="https://www.youtube.com/@gcpc.seattle" rel="noopener noreferrer">@gcpc.seattle</a>에서 이어서 보세요.</p>
+          <p data-lang="en" hidden>Sermons older than the last month are not listed here. Continue on the church YouTube channel <a href="https://www.youtube.com/@gcpc.seattle" rel="noopener noreferrer">@gcpc.seattle</a>.</p>
+          <div class="links-row">
+            <a class="btn btn-primary" href="https://www.youtube.com/@gcpc.seattle" rel="noopener noreferrer"><span data-lang="ko">유튜브에서 지난 설교 보기</span><span data-lang="en" hidden>Watch older sermons on YouTube</span></a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>

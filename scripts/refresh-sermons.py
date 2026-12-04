@@ -332,11 +332,13 @@ def write_json(path: Path, videos: list[dict], source: str) -> bool:
     payload = {
         "_readme": (
             "Auto-refreshed from YouTube @gcpc.seattle. Titles stay as published. "
-            "Do not invent videos. A GitHub Action runs scripts/refresh-sermons.py."
+            "Do not invent videos. A GitHub Action runs scripts/refresh-sermons.py. "
+            "The site lists only the last 30 days; older sermons are on the channel."
         ),
         "channelId": CHANNEL_ID,
         "playlistId": UPLOADS_PLAYLIST_ID,
         "channel": CHANNEL_URL,
+        "displayWindowDays": 30,
         "source": source,
         "fetchedAt": utc_now_iso(),
         "videos": videos,
