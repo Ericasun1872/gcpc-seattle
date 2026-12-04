@@ -2,9 +2,11 @@
 
 Official visitor site for **시애틀 주은혜교회** (Grace Community Presbyterian Church - Seattle).
 
-Korean default, English toggle. Pages: Home, 예배 안내, 교회소개, 설교, 소식, 헌금, 연락처.
+Korean default, English toggle. Pages: Home, 예배 안내, 교회소개, 설교, 소식, 헌금, 등록, 연락처.
 
 **소식** is pastor/admin posts only: 공지 (notice), 주보 (bulletin), 행사 (event). There is no member writing, comments, login, or write form. Weekly life still lives on [YouTube](https://www.youtube.com/@gcpc.seattle) and [Instagram](https://www.instagram.com/gcpc.seattle). Kakao appears only if the church provides a link.
+
+**등록** is the printed 교인등록 카드 as a one-sided online form (`register.html`). Fields match that card only. Submissions email **gcpc.seattle@gmail.com** through FormSubmit.co and are not stored in this repo or posted on 소식. The first live submit sends a confirmation to that Gmail that someone at the church must click once.
 
 ## Edit times or address
 
@@ -34,7 +36,7 @@ python3 scripts/refresh-sermons.py --out data/sermons.json
 python3 -m http.server 8080
 ```
 
-Then open `http://127.0.0.1:8080/`.
+Then open `http://127.0.0.1:8080/`. The register form is `http://127.0.0.1:8080/register.html`.
 
 The home hero watercolor is a light watermark over the painting (no heavy white card). Seasons cycle slowly through spring → summer → autumn → winter. Pin one with `?season=spring|summer|autumn|winter`.
 

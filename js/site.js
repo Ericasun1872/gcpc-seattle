@@ -69,15 +69,21 @@
       link.setAttribute("href", localHref(href, html.lang));
     });
     applySeasonLabels();
+    var registerForm = document.getElementById("register-form");
+    if (registerForm) setRegisterNext(registerForm);
   }
 
   function closeNav() {
     var toggle = document.querySelector(".nav-toggle");
     var panel = document.getElementById("site-nav");
+    var tools = document.querySelector(".header-tools");
     if (!toggle || !panel) return;
     toggle.setAttribute("aria-expanded", "false");
     panel.classList.remove("is-open");
     document.body.classList.remove("nav-open");
+    if (tools && panel.parentElement === document.body) {
+      tools.appendChild(panel);
+    }
   }
 
   function initNav() {
@@ -86,15 +92,23 @@
     if (!toggle || !panel) return;
     toggle.addEventListener("click", function () {
       var open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", open ? "false" : "true");
-      panel.classList.toggle("is-open", !open);
-      document.body.classList.toggle("nav-open", !open);
+      if (open) {
+        closeNav();
+        return;
+      }
+      document.body.appendChild(panel);
+      toggle.setAttribute("aria-expanded", "true");
+      panel.classList.add("is-open");
+      document.body.classList.add("nav-open");
     });
     panel.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", closeNav);
     });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeNav();
+    });
+    window.addEventListener("resize", function () {
+      if (window.matchMedia("(min-width: 1201px)").matches) closeNav();
     });
   }
 
@@ -868,6 +882,71 @@
     });
   }
 
+  function setRegisterNext(form) {
+    var next = form.querySelector('[name="_next"]');
+    if (!next) return;
+    var url = new URL("register.html", window.location.href);
+    url.searchParams.set("sent", "1");
+    url.searchParams.set("lang", html.getAttribute("data-lang") || "ko");
+    next.value = url.href;
+  }
+
+  function initRegisterForm() {
+    var form = document.getElementById("register-form");
+    if (!form) return;
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("sent") === "1") {
+      var done = document.getElementById("register-sent");
+      if (done) done.hidden = false;
+    }
+    var now = new Date();
+    var year = form.querySelector("[data-date='year']");
+    var month = form.querySelector("[data-date='month']");
+    var day = form.querySelector("[data-date='day']");
+    if (year && !year.value) year.value = String(now.getFullYear());
+    if (month && !month.value) month.value = String(now.getMonth() + 1);
+    if (day && !day.value) day.value = String(now.getDate());
+    setRegisterNext(form);
+    form.addEventListener("submit", function () {
+      setRegisterNext(form);
+      var written = form.elements.namedItem("작성일");
+      if (written) {
+        written.value =
+          (year && year.value ? year.value : "") +
+          "년 " +
+          (month && month.value ? month.value : "") +
+          "월 " +
+          (day && day.value ? day.value : "") +
+          "일";
+      }
+      var area = (form.querySelector("[data-phone='area']") || {}).value || "";
+      var prefix = (form.querySelector("[data-phone='prefix']") || {}).value || "";
+      var line = (form.querySelector("[data-phone='line']") || {}).value || "";
+      var phone = form.elements.namedItem("전화번호");
+      if (phone) {
+        area = String(area).trim();
+        prefix = String(prefix).trim();
+        line = String(line).trim();
+        phone.value = area || prefix || line ? "(" + area + ") " + prefix + "-" + line : "";
+        phone.disabled = !phone.value;
+      }
+      var familyLines = [];
+      form.querySelectorAll("[data-family-row]").forEach(function (row) {
+        var name = String((row.querySelector("[data-family='name']") || {}).value || "").trim();
+        var relation = String((row.querySelector("[data-family='relation']") || {}).value || "").trim();
+        var birth = String((row.querySelector("[data-family='birth']") || {}).value || "").trim();
+        if (name || relation || birth) {
+          familyLines.push([name, relation, birth].filter(Boolean).join(" / "));
+        }
+      });
+      var family = form.elements.namedItem("가족관계");
+      if (family) {
+        family.value = familyLines.join("\n");
+        family.disabled = !family.value;
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initLang();
@@ -875,6 +954,7 @@
     loadSermons();
     loadNotices();
     initContactForm();
+    initRegisterForm();
     initYear();
   });
 

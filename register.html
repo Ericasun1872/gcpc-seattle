@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>교인등록 카드 · Membership — 시애틀 주은혜교회</title>
+  <meta name="description" content="시애틀 주은혜교회 교인등록 카드. 작성 내용은 교회 이메일로만 보내집니다.">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="img/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/favicon-192.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/season.js"></script>
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main">본문 바로가기 / Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-ko">시애틀 주은혜교회</span>
+        <span class="wordmark-en">GCPC</span>
+      </a>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="index.html"><span data-lang="ko">홈</span><span data-lang="en" hidden>Home</span></a>
+          <a href="visit.html"><span data-lang="ko">예배 안내</span><span data-lang="en" hidden>Visit</span></a>
+          <a href="about.html"><span data-lang="ko">교회소개</span><span data-lang="en" hidden>About</span></a>
+          <a href="sermons.html"><span data-lang="ko">설교</span><span data-lang="en" hidden>Sermons</span></a>
+          <a href="notices.html"><span data-lang="ko">소식</span><span data-lang="en" hidden>Notices</span></a>
+          <a href="give.html"><span data-lang="ko">헌금</span><span data-lang="en" hidden>Give</span></a>
+          <a href="register.html" aria-current="page"><span data-lang="ko">등록</span><span data-lang="en" hidden>Register</span></a>
+          <a href="contact.html"><span data-lang="ko">연락처</span><span data-lang="en" hidden>Contact</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="worship-strip worship-bar-desktop">
+    <div class="wrap">
+      <p>
+        <span data-lang="ko"><strong>이번 주 예배</strong> · 주일 오후 1:00 · 린우드 · 한국어</span>
+        <span data-lang="en" hidden><strong>This Sunday</strong> · 1:00 p.m. · Lynnwood · Korean</span>
+      </p>
+      <a href="visit.html"><span data-lang="ko">오시는 길</span><span data-lang="en" hidden>Map</span></a>
+    </div>
+  </div>
+
+  <div class="season-band" role="img" data-season-alt aria-label="수채화: 시애틀 가을, 국화와 복숭아빛 장미"></div>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="kicker">Membership</p>
+        <h1 data-lang="ko">교인등록 카드</h1>
+        <h1 data-lang="en" hidden>Membership card</h1>
+        <p class="lede" data-lang="ko">인쇄된 교인등록 카드와 같은 항목입니다. 뒷면은 없습니다. 제출하면 교회 이메일로만 보내지고, 이 사이트나 소식 게시판에는 올라가지 않습니다.</p>
+        <p class="lede" data-lang="en" hidden>Same fields as the printed membership card. There is no back side. Submissions email the church only; they are not stored here or posted on Notices.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <div id="register-sent" class="callout register-sent" hidden>
+          <h2 data-lang="ko">보내 주셔서 감사합니다</h2>
+          <h2 data-lang="en" hidden>Thank you</h2>
+          <p data-lang="ko">작성하신 교인등록 카드가 교회 이메일로 전달되는 중입니다.</p>
+          <p data-lang="en" hidden>Your membership card is being sent to the church email.</p>
+        </div>
+
+        <form
+          id="register-form"
+          class="membership-card"
+          action="https://formsubmit.co/gcpc.seattle@gmail.com"
+          method="POST"
+          accept-charset="UTF-8"
+        >
+          <input type="hidden" name="_subject" value="교인등록 카드 — 시애틀 주은혜교회">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://gcpcseattle.org/register.html?sent=1">
+          <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="작성일" value="">
+          <input type="hidden" name="전화번호" value="">
+          <input type="hidden" name="가족관계" value="">
+
+          <header class="membership-head">
+            <div class="membership-brand">
+              <img src="img/church-logo.png" width="1507" height="869" alt="">
+              <div>
+                <p class="membership-ko">시애틀 주은혜교회</p>
+                <p class="membership-en">Grace Community Presbyterian Church (GCPC-Seattle)</p>
+              </div>
+            </div>
+            <div class="membership-title">
+              <p class="membership-title-ko">교인등록 카드</p>
+              <p class="membership-title-en">MEMBERSHIP CARD</p>
+            </div>
+          </header>
+
+          <blockquote class="membership-verse">
+            <p data-lang="ko">“그러므로 이제부터 너희는 외인도 아니요 나그네도 아니요 오직 성도들과 동일한 시민이요 하나님의 권속이라.”</p>
+            <p data-lang="en" hidden>“So then you are no longer strangers and aliens, but you are fellow citizens with the saints and members of the household of God.”</p>
+            <cite data-lang="ko">(에베소서 2:19)</cite>
+            <cite data-lang="en" hidden>(Ephesians 2:19)</cite>
+          </blockquote>
+
+          <div class="membership-row membership-meta">
+            <div class="membership-date">
+              <span class="membership-label" data-lang="ko">작성일</span>
+              <span class="membership-label" data-lang="en" hidden>Date</span>
+              <label>
+                <span class="visually-hidden" data-lang="ko">년</span>
+                <span class="visually-hidden" data-lang="en" hidden>Year</span>
+                <input data-date="year" type="number" inputmode="numeric" min="2000" max="2100" required>
+              </label>
+              <span data-lang="ko">년</span>
+              <span data-lang="en" hidden> / </span>
+              <label>
+                <span class="visually-hidden" data-lang="ko">월</span>
+                <span class="visually-hidden" data-lang="en" hidden>Month</span>
+                <input data-date="month" type="number" inputmode="numeric" min="1" max="12" required>
+              </label>
+              <span data-lang="ko">월</span>
+              <span data-lang="en" hidden> / </span>
+              <label>
+                <span class="visually-hidden" data-lang="ko">일</span>
+                <span class="visually-hidden" data-lang="en" hidden>Day</span>
+                <input data-date="day" type="number" inputmode="numeric" min="1" max="31" required>
+              </label>
+              <span data-lang="ko">일</span>
+            </div>
+            <fieldset class="membership-type">
+              <legend class="visually-hidden">
+                <span data-lang="ko">방문, 새신자, 등록교인 중 하나</span>
+                <span data-lang="en" hidden>Visitor, newcomer, or member</span>
+              </legend>
+              <label>
+                <input type="radio" name="구분" value="방문" required>
+                <span data-lang="ko">방문</span>
+                <span data-lang="en" hidden>Visitor</span>
+              </label>
+              <label>
+                <input type="radio" name="구분" value="새신자">
+                <span data-lang="ko">새신자</span>
+                <span data-lang="en" hidden>Newcomer</span>
+              </label>
+              <label>
+                <input type="radio" name="구분" value="등록교인">
+                <span data-lang="ko">등록교인</span>
+                <span data-lang="en" hidden>Member</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <label class="membership-row">
+            <span class="membership-label" data-lang="ko">성명</span>
+            <span class="membership-label" data-lang="en" hidden>Name</span>
+            <input name="성명" type="text" required autocomplete="name">
+          </label>
+
+          <fieldset class="membership-family">
+            <legend>
+              <span data-lang="ko">가족관계 (동거가족)</span>
+              <span data-lang="en" hidden>Household (family living together)</span>
+            </legend>
+            <div class="family-table">
+              <div class="family-head" aria-hidden="true">
+                <span data-lang="ko">이름</span>
+                <span data-lang="en" hidden>Name</span>
+                <span data-lang="ko">관계 (예: 배우자, 자녀 등)</span>
+                <span data-lang="en" hidden>Relationship (e.g. spouse, child)</span>
+                <span data-lang="ko">생년월일 (선택)</span>
+                <span data-lang="en" hidden>Date of birth (optional)</span>
+              </div>
+              <div class="family-row" data-family-row>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">이름</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Name</span>
+                  <input data-family="name" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">관계 (예: 배우자, 자녀 등)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Relationship (e.g. spouse, child)</span>
+                  <input data-family="relation" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">생년월일 (선택)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Date of birth (optional)</span>
+                  <input data-family="birth" type="text" inputmode="numeric" autocomplete="off">
+                </label>
+              </div>
+              <div class="family-row" data-family-row>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">이름</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Name</span>
+                  <input data-family="name" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">관계 (예: 배우자, 자녀 등)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Relationship (e.g. spouse, child)</span>
+                  <input data-family="relation" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">생년월일 (선택)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Date of birth (optional)</span>
+                  <input data-family="birth" type="text" inputmode="numeric" autocomplete="off">
+                </label>
+              </div>
+              <div class="family-row" data-family-row>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">이름</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Name</span>
+                  <input data-family="name" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">관계 (예: 배우자, 자녀 등)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Relationship (e.g. spouse, child)</span>
+                  <input data-family="relation" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">생년월일 (선택)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Date of birth (optional)</span>
+                  <input data-family="birth" type="text" inputmode="numeric" autocomplete="off">
+                </label>
+              </div>
+              <div class="family-row" data-family-row>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">이름</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Name</span>
+                  <input data-family="name" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">관계 (예: 배우자, 자녀 등)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Relationship (e.g. spouse, child)</span>
+                  <input data-family="relation" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">생년월일 (선택)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Date of birth (optional)</span>
+                  <input data-family="birth" type="text" inputmode="numeric" autocomplete="off">
+                </label>
+              </div>
+              <div class="family-row" data-family-row>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">이름</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Name</span>
+                  <input data-family="name" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">관계 (예: 배우자, 자녀 등)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Relationship (e.g. spouse, child)</span>
+                  <input data-family="relation" type="text" autocomplete="off">
+                </label>
+                <label>
+                  <span class="family-mobile-label" data-lang="ko">생년월일 (선택)</span>
+                  <span class="family-mobile-label" data-lang="en" hidden>Date of birth (optional)</span>
+                  <input data-family="birth" type="text" inputmode="numeric" autocomplete="off">
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="membership-row membership-phone">
+            <span class="membership-label" data-lang="ko">전화번호</span>
+            <span class="membership-label" data-lang="en" hidden>Phone</span>
+            <div class="phone-parts">
+              <span aria-hidden="true">(</span>
+              <label>
+                <span class="visually-hidden" data-lang="ko">지역번호</span>
+                <span class="visually-hidden" data-lang="en" hidden>Area code</span>
+                <input data-phone="area" type="tel" inputmode="numeric" autocomplete="tel-area-code" maxlength="5">
+              </label>
+              <span aria-hidden="true">)</span>
+              <label>
+                <span class="visually-hidden" data-lang="ko">앞자리</span>
+                <span class="visually-hidden" data-lang="en" hidden>Prefix</span>
+                <input data-phone="prefix" type="tel" inputmode="numeric" autocomplete="tel-local-prefix" maxlength="5">
+              </label>
+              <span aria-hidden="true">-</span>
+              <label>
+                <span class="visually-hidden" data-lang="ko">뒷자리</span>
+                <span class="visually-hidden" data-lang="en" hidden>Line number</span>
+                <input data-phone="line" type="tel" inputmode="numeric" autocomplete="tel-local-suffix" maxlength="6">
+              </label>
+            </div>
+          </div>
+
+          <label class="membership-row">
+            <span class="membership-label" data-lang="ko">주소</span>
+            <span class="membership-label" data-lang="en" hidden>Address</span>
+            <input name="주소" type="text" autocomplete="street-address">
+          </label>
+
+          <p class="membership-foot" data-lang="ko">* 본 카드는 교회 보관용이며, 기재하신 개인정보는 교회 행정 및 목회적 돌봄을 위한 목적으로만 사용하고 외부에 공개하지 않습니다.</p>
+          <p class="membership-foot" data-lang="en" hidden>* This card is kept by the church. Personal information you enter is used only for church administration and pastoral care and is not shared publicly.</p>
+
+          <button class="btn btn-primary" type="submit">
+            <span data-lang="ko">제출하기</span>
+            <span data-lang="en" hidden>Submit</span>
+          </button>
+          <p class="note" data-lang="ko">내용은 이 사이트에 저장되지 않습니다. 교회 이메일 gcpc.seattle@gmail.com으로 보내집니다.</p>
+          <p class="note" data-lang="en" hidden>Nothing is stored on this site. The card is emailed to gcpc.seattle@gmail.com.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>시애틀 주은혜교회</h2>
+        <p>Grace Community Presbyterian Church - Seattle · GCPC</p>
+        <p>2721 164th St. SW, Lynnwood, WA 98087</p>
+        <p><a href="mailto:gcpc.seattle@gmail.com">gcpc.seattle@gmail.com</a></p>
+      </div>
+      <div>
+        <p data-lang="ko">주차·출입문·어린이 예배·전화는 아직 안내하지 않습니다.</p>
+        <p data-lang="en" hidden>Parking, chapel door, children’s ministry, and phone are not listed yet.</p>
+        <p class="tiny">© <span data-year>2026</span> 시애틀 주은혜교회</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <span data-lang="ko">주일 오후 1:00 · 린우드</span>
+    <span data-lang="en" hidden>Sunday 1:00 p.m. · Lynnwood</span>
+    <a href="visit.html"><span data-lang="ko">지도</span><span data-lang="en" hidden>Map</span></a>
+  </div>
+
+  <script src="js/church.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
