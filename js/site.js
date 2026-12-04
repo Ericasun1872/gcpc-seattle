@@ -493,7 +493,13 @@
     );
   }
 
-  function noticeCardHtml(notice, lang) {
+  function noticeDomId(notice) {
+    var raw = (notice && notice.id) || "bulletin-" + ((notice && notice.date) || "undated");
+    return String(raw).replace(/[^A-Za-z0-9_-]/g, "-");
+  }
+
+  function noticeCardHtml(notice, lang, opts) {
+    opts = opts || {};
     var title = lang === "en" ? notice.titleEn || notice.titleKo : notice.titleKo || notice.titleEn;
     var body = lang === "en" ? notice.bodyEn || notice.bodyKo : notice.bodyKo || notice.bodyEn;
     var date = notice.date ? formatDate(notice.date, lang) : "";
@@ -528,11 +534,39 @@
     var bodyHtml = typedBulletin
       ? typedBulletin
       : '<div class="notice-body">' + formatBody(body) + "</div>";
+    if (opts.nested) {
+      return (
+        '<div class="notice-card' +
+        (typedBulletin ? " notice-card-bulletin" : "") +
+        ' notice-card-nested">' +
+        imageHtml +
+        bodyHtml +
+        linkHtml +
+        "</div>"
+      );
+    }
+    var featured = !!opts.featured;
+    var featuredLabel = "";
+    if (featured) {
+      featuredLabel =
+        '<p class="notice-featured-label">' +
+        (lang === "en" ? "This week’s bulletin" : "이번 주 주보") +
+        (opts.archiveCount
+          ? ' <a href="#bulletin-archive">' +
+            (lang === "en" ? "Past bulletins" : "지난 주보") +
+            "</a>"
+          : "") +
+        "</p>";
+    }
     return (
       '<article class="notice-card' +
       (sample ? " notice-card-sample" : "") +
       (typedBulletin ? " notice-card-bulletin" : "") +
-      '">' +
+      (featured ? " notice-card-current" : "") +
+      '"' +
+      (featured ? ' id="' + escapeHtml(noticeDomId(notice)) + '"' : "") +
+      ">" +
+      featuredLabel +
       badge +
       meta +
       "<h2>" +
@@ -551,6 +585,205 @@
       return String(b.date || "").localeCompare(String(a.date || ""));
     });
   }
+
+  function isBulletinNotice(notice) {
+    return normalizeCategory(notice.category) === "bulletin" && !notice.sample;
+  }
+
+  function splitBoardNotices(notices) {
+    var sorted = sortNotices(notices);
+    var bulletins = [];
+    var others = [];
+    sorted.forEach(function (notice) {
+      if (isBulletinNotice(notice)) bulletins.push(notice);
+      else others.push(notice);
+    });
+    return {
+      current: bulletins[0] || null,
+      archived: bulletins.slice(1),
+      others: others,
+    };
+  }
+
+  function parseYearMonth(date) {
+    var match = String(date || "").match(/^(\d{4})-(\d{2})/);
+    if (!match) return { year: "", month: "" };
+    return { year: match[1], month: match[2] };
+  }
+
+  var MONTH_NAMES_EN = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+
+  function yearHeading(year, lang) {
+    if (!year) return lang === "en" ? "Undated" : "날짜 없음";
+    return lang === "en" ? year : year + "년";
+  }
+
+  function monthHeading(month, lang) {
+    var monthNum = parseInt(month, 10);
+    if (!monthNum) return lang === "en" ? "Undated" : "날짜 없음";
+    if (lang === "en") return MONTH_NAMES_EN[monthNum - 1] || month;
+    return monthNum + "월";
+  }
+
+  function groupArchivedBulletins(bulletins) {
+    var years = [];
+    var yearMap = {};
+    bulletins.forEach(function (notice) {
+      var ym = parseYearMonth(notice.date);
+      var yearKey = ym.year || "undated";
+      if (!yearMap[yearKey]) {
+        yearMap[yearKey] = { year: ym.year, months: [], monthMap: {} };
+        years.push(yearMap[yearKey]);
+      }
+      var monthKey = ym.month || "00";
+      var yearGroup = yearMap[yearKey];
+      if (!yearGroup.monthMap[monthKey]) {
+        yearGroup.monthMap[monthKey] = { month: ym.month, items: [] };
+        yearGroup.months.push(yearGroup.monthMap[monthKey]);
+      }
+      yearGroup.monthMap[monthKey].items.push(notice);
+    });
+    return years;
+  }
+
+  function requestedArchiveId() {
+    var params = new URLSearchParams(window.location.search);
+    var fromQuery = String(params.get("bulletin") || "").trim();
+    if (fromQuery) return fromQuery.replace(/[^A-Za-z0-9_-]/g, "-");
+    var hash = String(window.location.hash || "").replace(/^#/, "").trim();
+    if (hash && hash !== "bulletin-archive") {
+      return hash.replace(/[^A-Za-z0-9_-]/g, "-");
+    }
+    return "";
+  }
+
+  function collectOpenArchiveIds() {
+    var ids = {};
+    document.querySelectorAll(".bulletin-archive details[open][data-archive-id]").forEach(function (el) {
+      var id = el.getAttribute("data-archive-id");
+      if (id) ids[id] = true;
+    });
+    var requested = requestedArchiveId();
+    if (requested) ids[requested] = true;
+    return ids;
+  }
+
+  function archiveIssueHtml(notice, lang, openIds) {
+    var title = lang === "en" ? notice.titleEn || notice.titleKo : notice.titleKo || notice.titleEn;
+    var date = notice.date ? formatDate(notice.date, lang) : "";
+    var id = noticeDomId(notice);
+    return (
+      '<details class="bulletin-archive-issue" id="' +
+      escapeHtml(id) +
+      '" data-archive-id="' +
+      escapeHtml(id) +
+      '"' +
+      (openIds[id] ? " open" : "") +
+      ">" +
+      "<summary>" +
+      '<span class="bulletin-archive-issue-title">' +
+      escapeHtml(title) +
+      "</span>" +
+      (date ? '<span class="bulletin-archive-issue-date">' + escapeHtml(date) + "</span>" : "") +
+      "</summary>" +
+      noticeCardHtml(notice, lang, { nested: true }) +
+      "</details>"
+    );
+  }
+
+  function archiveHtml(archived, lang, openIds) {
+    if (!archived.length) return "";
+    var hadArchive = !!document.querySelector(".bulletin-archive");
+    var years = groupArchivedBulletins(archived);
+    var heading = lang === "en" ? "Past bulletins" : "지난 주보";
+    var lede =
+      lang === "en"
+        ? "Older weekly bulletins, grouped by year and month. Open a month, then an issue."
+        : "지난 주보는 연도·월로 모아 두었습니다. 월을 연 다음 호수를 선택하세요.";
+    var yearBlocks = years
+      .map(function (yearGroup, yearIndex) {
+        var yearId = "year-" + (yearGroup.year || "undated");
+        var monthBlocks = yearGroup.months
+          .map(function (monthGroup, monthIndex) {
+            var monthId = "month-" + (yearGroup.year || "undated") + "-" + (monthGroup.month || "00");
+            var monthHasOpen = monthGroup.items.some(function (notice) {
+              return openIds[noticeDomId(notice)];
+            });
+            var monthOpen =
+              openIds[monthId] ||
+              monthHasOpen ||
+              (!hadArchive && yearIndex === 0 && monthIndex === 0);
+            var count = monthGroup.items.length;
+            var countLabel =
+              lang === "en"
+                ? count === 1 ? "1 issue" : count + " issues"
+                : count + "호";
+            return (
+              '<details class="bulletin-archive-month" data-archive-id="' +
+              escapeHtml(monthId) +
+              '"' +
+              (monthOpen ? " open" : "") +
+              ">" +
+              "<summary>" +
+              '<span>' +
+              escapeHtml(monthHeading(monthGroup.month, lang)) +
+              "</span>" +
+              '<span class="bulletin-archive-count">' +
+              escapeHtml(countLabel) +
+              "</span>" +
+              "</summary>" +
+              '<div class="bulletin-archive-month-body">' +
+              monthGroup.items
+                .map(function (notice) {
+                  return archiveIssueHtml(notice, lang, openIds);
+                })
+                .join("") +
+              "</div>" +
+              "</details>"
+            );
+          })
+          .join("");
+        var yearHasOpen = yearGroup.months.some(function (monthGroup) {
+          var monthId = "month-" + (yearGroup.year || "undated") + "-" + (monthGroup.month || "00");
+          return (
+            openIds[monthId] ||
+            monthGroup.items.some(function (notice) {
+              return openIds[noticeDomId(notice)];
+            })
+          );
+        });
+        var yearOpen = openIds[yearId] || yearHasOpen || (!hadArchive && yearIndex === 0);
+        return (
+          '<details class="bulletin-archive-year" data-archive-id="' +
+          escapeHtml(yearId) +
+          '"' +
+          (yearOpen ? " open" : "") +
+          ">" +
+          "<summary>" +
+          escapeHtml(yearHeading(yearGroup.year, lang)) +
+          "</summary>" +
+          monthBlocks +
+          "</details>"
+        );
+      })
+      .join("");
+    return (
+      '<section class="bulletin-archive" id="bulletin-archive" aria-labelledby="bulletin-archive-heading">' +
+      '<h2 id="bulletin-archive-heading">' +
+      escapeHtml(heading) +
+      "</h2>" +
+      '<p class="bulletin-archive-lede">' +
+      escapeHtml(lede) +
+      "</p>" +
+      yearBlocks +
+      "</section>"
+    );
+  }
+
+  var didScrollToArchive = false;
 
   function syncNoticeFilterButtons() {
     var filter = window.GCPCNoticeFilter || "all";
@@ -588,21 +821,47 @@
           : '<p class="note">소식을 불러오는 중입니다…</p>';
       return;
     }
-    var visible =
-      filter === "all"
-        ? notices
-        : notices.filter(function (notice) {
-            return normalizeCategory(notice.category) === filter;
-          });
-    if (!visible.length) {
+    var board = splitBoardNotices(notices);
+    var showBulletins = filter === "all" || filter === "bulletin";
+    var parts = [];
+    var openIds = collectOpenArchiveIds();
+    if (showBulletins && board.current) {
+      parts.push(
+        noticeCardHtml(board.current, lang, {
+          featured: true,
+          archiveCount: board.archived.length,
+        })
+      );
+    }
+    if (filter === "all" || filter === "notice" || filter === "event") {
+      var others =
+        filter === "all"
+          ? board.others
+          : board.others.filter(function (notice) {
+              return normalizeCategory(notice.category) === filter;
+            });
+      others.forEach(function (notice) {
+        parts.push(noticeCardHtml(notice, lang));
+      });
+    }
+    if (showBulletins && board.archived.length) {
+      parts.push(archiveHtml(board.archived, lang, openIds));
+    }
+    if (!parts.length) {
       list.innerHTML = emptyNoticesHtml(lang, filter);
       return;
     }
-    list.innerHTML = sortNotices(visible)
-      .map(function (notice) {
-        return noticeCardHtml(notice, lang);
-      })
-      .join("");
+    list.innerHTML = parts.join("");
+    var requested = requestedArchiveId();
+    if (requested && !didScrollToArchive) {
+      var target = document.getElementById(requested);
+      if (target && typeof target.scrollIntoView === "function") {
+        didScrollToArchive = true;
+        window.setTimeout(function () {
+          target.scrollIntoView({ block: "start" });
+        }, 0);
+      }
+    }
   }
 
   function initNoticeFilters() {
@@ -613,6 +872,11 @@
       var btn = event.target.closest("[data-notice-filter]");
       if (!btn) return;
       setNoticeFilter(btn.getAttribute("data-notice-filter"));
+    });
+    window.addEventListener("hashchange", function () {
+      if (!requestedArchiveId()) return;
+      didScrollToArchive = false;
+      paintNotices();
     });
     syncNoticeFilterButtons();
   }
