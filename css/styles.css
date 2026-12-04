@@ -1584,8 +1584,14 @@ html[data-season="winter"] .season-caption {
   margin: 0 0 0.7rem;
 }
 
+.about-lead {
+  display: flex;
+  justify-content: center;
+}
+
 .pastor-card {
   text-align: center;
+  width: min(100%, 26rem);
 }
 
 .pastor-photo {
