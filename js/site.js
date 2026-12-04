@@ -989,19 +989,67 @@
     return fallbackSermons();
   }
 
+  var SERMON_WINDOW_DAYS = 30;
+
+  function youtubeChannelUrl() {
+    return (window.GCPC && window.GCPC.youtube) || "https://www.youtube.com/@gcpc.seattle";
+  }
+
+  function parseSermonDay(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    var parts = iso.split("-");
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  }
+
+  function sermonWindowStart(now) {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Los_Angeles",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+    }).formatToParts(now || new Date());
+    var map = {};
+    parts.forEach(function (part) {
+      map[part.type] = part.value;
+    });
+    var start = new Date(Number(map.year), Number(map.month) - 1, Number(map.day));
+    start.setDate(start.getDate() - SERMON_WINDOW_DAYS);
+    return start;
+  }
+
+  function isSermonInWindow(sermon, cutoff) {
+    var day = parseSermonDay(sermon && sermon.date);
+    if (!day) return true;
+    return day.getTime() >= cutoff.getTime();
+  }
+
+  function recentSermons() {
+    var cutoff = sermonWindowStart();
+    return sermonList().filter(function (sermon) {
+      return isSermonInWindow(sermon, cutoff);
+    });
+  }
+
   function emptySermonsHtml(lang) {
+    var channel = youtubeChannelUrl();
     if (lang === "en") {
       return (
         '<div class="notice-empty card">' +
-        "<h2>No uploads listed yet</h2>" +
-        "<p>This page reads <code>data/sermons.json</code> from YouTube @gcpc.seattle. We do not invent sermons. The channel link above still works.</p>" +
+        "<h2>No sermons from the last month</h2>" +
+        "<p>This page lists only the last 30 days from YouTube @gcpc.seattle. We do not invent sermons or host video files.</p>" +
+        '<p><a href="' +
+        channel +
+        '" rel="noopener noreferrer">Watch older sermons on YouTube @gcpc.seattle</a></p>' +
         "</div>"
       );
     }
     return (
       '<div class="notice-empty card">' +
-      "<h2>아직 올라온 영상이 없습니다</h2>" +
-      "<p>이 목록은 유튜브 @gcpc.seattle의 <code>data/sermons.json</code>입니다. 설교를 지어내지 않습니다. 위의 채널 링크는 그대로 열려 있습니다.</p>" +
+      "<h2>최근 한 달 설교가 없습니다</h2>" +
+      "<p>이 페이지에는 유튜브 @gcpc.seattle의 최근 약 30일 설교만 올립니다. 설교를 지어내지 않고, 영상 파일도 올리지 않습니다.</p>" +
+      '<p><a href="' +
+      channel +
+      '" rel="noopener noreferrer">지난 설교는 유튜브 @gcpc.seattle에서 보세요</a></p>' +
       "</div>"
     );
   }
@@ -1055,7 +1103,7 @@
   }
 
   function renderSermons() {
-    var sermons = sermonList();
+    var sermons = recentSermons();
     updateLatestSermonEmbed(sermons[0] || null);
     var list = document.getElementById("sermon-list");
     if (!list) return;
