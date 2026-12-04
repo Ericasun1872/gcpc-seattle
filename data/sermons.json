@@ -5,8 +5,14 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-01T23:58:27Z",
+  "fetchedAt": "2026-12-04T06:02:00Z",
   "videos": [
+    {
+      "id": "9PNneP_xmFI",
+      "title": "나는 영적으로 깨어있을까요❓️",
+      "date": "2026-12-03",
+      "url": "https://www.youtube.com/watch?v=9PNneP_xmFI"
+    },
     {
       "id": "kwEzCXrs5Ic",
       "title": "깨어 있으라ㅣ 마태복음 25: 1-13ㅣ시애틀주은혜교회",
@@ -90,12 +96,6 @@
       "title": "성찬식: 매달 첫째 주일예배시 (시애틀 주은혜교회)",
       "date": "2026-09-28",
       "url": "https://www.youtube.com/watch?v=PwvExVDyIm8"
-    },
-    {
-      "id": "53AmGFNR8Ug",
-      "title": "작은 능력으로도 끝까지 충성한 교회, 빌라델비아 교회ㅣ요한계시록 3:7-13ㅣ성낙규목사",
-      "date": "2026-09-28",
-      "url": "https://www.youtube.com/watch?v=53AmGFNR8Ug"
     }
   ]
 }
