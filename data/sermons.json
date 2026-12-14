@@ -5,8 +5,26 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-04T06:02:00Z",
+  "fetchedAt": "2026-12-14T22:52:10Z",
   "videos": [
+    {
+      "id": "h84opf6SO7I",
+      "title": "기다리라ㅣ누가복음 2:25-38 ㅣ 시애틀주은혜교회",
+      "date": "2026-12-14",
+      "url": "https://www.youtube.com/watch?v=h84opf6SO7I"
+    },
+    {
+      "id": "carIpi0VKk4",
+      "title": "시애틀 주은혜교회 Live Stream",
+      "date": "2026-12-14",
+      "url": "https://www.youtube.com/watch?v=carIpi0VKk4"
+    },
+    {
+      "id": "LYcdfDmsgB4",
+      "title": "시애틀 주은혜교회 Live Stream",
+      "date": "2026-12-13",
+      "url": "https://www.youtube.com/watch?v=LYcdfDmsgB4"
+    },
     {
       "id": "9PNneP_xmFI",
       "title": "나는 영적으로 깨어있을까요❓️",
@@ -78,24 +96,6 @@
       "title": "크리스천의 가장 무서운 적은 '고난'이 아닙니다 ❌️",
       "date": "2026-10-07",
       "url": "https://www.youtube.com/watch?v=n6XcaXA493I"
-    },
-    {
-      "id": "GMkH-cgVwrM",
-      "title": "차든지 뜨겁든지 하는 교회, 라오디게아교회ㅣ요한계시록 3:7-13ㅣ시애틀주은혜교회",
-      "date": "2026-10-05",
-      "url": "https://www.youtube.com/watch?v=GMkH-cgVwrM"
-    },
-    {
-      "id": "C_9I_ZCWVIw",
-      "title": "작은 능력을 가지고도 끝까지 충성한 빌라델비아 교회",
-      "date": "2026-10-01",
-      "url": "https://www.youtube.com/watch?v=C_9I_ZCWVIw"
-    },
-    {
-      "id": "PwvExVDyIm8",
-      "title": "성찬식: 매달 첫째 주일예배시 (시애틀 주은혜교회)",
-      "date": "2026-09-28",
-      "url": "https://www.youtube.com/watch?v=PwvExVDyIm8"
     }
   ]
 }
