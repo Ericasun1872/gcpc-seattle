@@ -5,8 +5,14 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-16T16:04:10Z",
+  "fetchedAt": "2026-12-17T11:45:03Z",
   "videos": [
+    {
+      "id": "l-e8kvj4NiA",
+      "title": "기다리라 (12/13 주일설교) 누가복음 2:25-38",
+      "date": "2026-12-16",
+      "url": "https://www.youtube.com/watch?v=l-e8kvj4NiA"
+    },
     {
       "id": "h84opf6SO7I",
       "title": "기다리라ㅣ누가복음 2:25-38 ㅣ 시애틀주은혜교회",
@@ -90,12 +96,6 @@
       "title": "크리스천의 가장 무서운 적은 '고난'이 아닙니다 ❌️",
       "date": "2026-10-07",
       "url": "https://www.youtube.com/watch?v=n6XcaXA493I"
-    },
-    {
-      "id": "GMkH-cgVwrM",
-      "title": "차든지 뜨겁든지 하는 교회, 라오디게아교회ㅣ요한계시록 3:7-13ㅣ시애틀주은혜교회",
-      "date": "2026-10-05",
-      "url": "https://www.youtube.com/watch?v=GMkH-cgVwrM"
     }
   ]
 }
