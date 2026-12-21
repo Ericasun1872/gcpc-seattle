@@ -5,8 +5,14 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-17T11:45:03Z",
+  "fetchedAt": "2026-12-21T13:09:29Z",
   "videos": [
+    {
+      "id": "LYcdfDmsgB4",
+      "title": "시애틀 주은혜교회 Live Stream",
+      "date": "2026-12-21",
+      "url": "https://www.youtube.com/watch?v=LYcdfDmsgB4"
+    },
     {
       "id": "l-e8kvj4NiA",
       "title": "기다리라 (12/13 주일설교) 누가복음 2:25-38",
@@ -18,12 +24,6 @@
       "title": "기다리라ㅣ누가복음 2:25-38 ㅣ 시애틀주은혜교회",
       "date": "2026-12-14",
       "url": "https://www.youtube.com/watch?v=h84opf6SO7I"
-    },
-    {
-      "id": "LYcdfDmsgB4",
-      "title": "시애틀 주은혜교회 Live Stream",
-      "date": "2026-12-13",
-      "url": "https://www.youtube.com/watch?v=LYcdfDmsgB4"
     },
     {
       "id": "9PNneP_xmFI",
