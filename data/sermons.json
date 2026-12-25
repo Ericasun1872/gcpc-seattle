@@ -5,8 +5,14 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-24T12:34:56Z",
+  "fetchedAt": "2026-12-25T12:20:54Z",
   "videos": [
+    {
+      "id": "7kTntukKcwM",
+      "title": "Merry Christmas 의 의미",
+      "date": "2026-12-24",
+      "url": "https://www.youtube.com/watch?v=7kTntukKcwM"
+    },
     {
       "id": "Akg-3XSW4cY",
       "title": "임마누엘, 우리와 함께 계시는 하나님 ㅣ 마태복음1:21-25ㅣ시애틀주은혜교회",
@@ -90,12 +96,6 @@
       "title": "미래에 대한 걱정이 몰려올 때마다 기도하라 (10/9/26 금요기도회)",
       "date": "2026-10-11",
       "url": "https://www.youtube.com/watch?v=Jleiz6Po7Ps"
-    },
-    {
-      "id": "n6XcaXA493I",
-      "title": "크리스천의 가장 무서운 적은 '고난'이 아닙니다 ❌️",
-      "date": "2026-10-07",
-      "url": "https://www.youtube.com/watch?v=n6XcaXA493I"
     }
   ]
 }
