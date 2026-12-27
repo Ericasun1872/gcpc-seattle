@@ -379,9 +379,11 @@
       "</p>" +
       (churchKo ? '<p class="bulletin-church-ko">' + escapeHtml(churchKo) + "</p>" : "") +
       (churchEn ? '<p class="bulletin-church-en">' + escapeHtml(churchEn) + "</p>" : "") +
-      '<p class="bulletin-occasion">' +
-      escapeHtml(lang === "en" ? occasionEn || occasionKo : occasionKo || occasionEn) +
-      "</p>" +
+      (occasionKo || occasionEn
+        ? '<p class="bulletin-occasion">' +
+          escapeHtml(lang === "en" ? occasionEn || occasionKo : occasionKo || occasionEn) +
+          "</p>"
+        : "") +
       (occasionKo && occasionEn && occasionKo !== occasionEn
         ? '<p class="bulletin-occasion-sub">' +
           escapeHtml(lang === "en" ? occasionKo : occasionEn) +
