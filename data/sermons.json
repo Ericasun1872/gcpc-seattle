@@ -5,8 +5,20 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-25T12:20:54Z",
+  "fetchedAt": "2026-12-28T14:29:36Z",
   "videos": [
+    {
+      "id": "KijmNallwVQ",
+      "title": "시애틀 주은혜교회 Live Stream",
+      "date": "2026-12-28",
+      "url": "https://www.youtube.com/watch?v=KijmNallwVQ"
+    },
+    {
+      "id": "2f97MKlgZB8",
+      "title": "시애틀 주은혜교회 Live Stream",
+      "date": "2026-12-27",
+      "url": "https://www.youtube.com/watch?v=2f97MKlgZB8"
+    },
     {
       "id": "7kTntukKcwM",
       "title": "Merry Christmas 의 의미",
@@ -84,18 +96,6 @@
       "title": "은혜 있는 성도: 하나님께서 기뻐하시는 성도 2ㅣ사도행전 11:19-26ㅣ성낙규목사",
       "date": "2026-10-23",
       "url": "https://www.youtube.com/watch?v=QQCm4ZO5dSI"
-    },
-    {
-      "id": "o8JzepyKT7g",
-      "title": "기도하고 계십니까? (10/9/26 금요기도회)",
-      "date": "2026-10-12",
-      "url": "https://www.youtube.com/watch?v=o8JzepyKT7g"
-    },
-    {
-      "id": "Jleiz6Po7Ps",
-      "title": "미래에 대한 걱정이 몰려올 때마다 기도하라 (10/9/26 금요기도회)",
-      "date": "2026-10-11",
-      "url": "https://www.youtube.com/watch?v=Jleiz6Po7Ps"
     }
   ]
 }
