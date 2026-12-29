@@ -5,13 +5,19 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-28T14:29:36Z",
+  "fetchedAt": "2026-12-29T13:39:38Z",
   "videos": [
     {
-      "id": "KijmNallwVQ",
-      "title": "시애틀 주은혜교회 Live Stream",
+      "id": "6RurVV9_4A4",
+      "title": "12/27 주일설교 '연초부터 연말까지, 네 하나님 여호와 하나님의 눈이 항상 그 위에 있느니라' 중에서..",
+      "date": "2026-12-29",
+      "url": "https://www.youtube.com/watch?v=6RurVV9_4A4"
+    },
+    {
+      "id": "q15W8QsyxIc",
+      "title": "연초부터 연말까지, 네 하나님 여호와의 눈이 항상 그 위에 있느니라 ㅣ 신명기 11:8-15ㅣ시애틀주은혜교회",
       "date": "2026-12-28",
-      "url": "https://www.youtube.com/watch?v=KijmNallwVQ"
+      "url": "https://www.youtube.com/watch?v=q15W8QsyxIc"
     },
     {
       "id": "2f97MKlgZB8",
@@ -90,12 +96,6 @@
       "title": "하나님이 기뻐하시는 성도 2 - 은혜있는 성도 (10/25/26 주일설교)",
       "date": "2026-10-30",
       "url": "https://www.youtube.com/watch?v=36UT-ZTs4Es"
-    },
-    {
-      "id": "QQCm4ZO5dSI",
-      "title": "은혜 있는 성도: 하나님께서 기뻐하시는 성도 2ㅣ사도행전 11:19-26ㅣ성낙규목사",
-      "date": "2026-10-23",
-      "url": "https://www.youtube.com/watch?v=QQCm4ZO5dSI"
     }
   ]
 }
