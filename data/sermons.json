@@ -5,8 +5,14 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-29T13:39:38Z",
+  "fetchedAt": "2026-12-30T12:55:40Z",
   "videos": [
+    {
+      "id": "_BlnC0eTMEc",
+      "title": "2026 RECAP #시애틀주은혜교회",
+      "date": "2026-12-30",
+      "url": "https://www.youtube.com/watch?v=_BlnC0eTMEc"
+    },
     {
       "id": "6RurVV9_4A4",
       "title": "12/27 주일설교 '연초부터 연말까지, 네 하나님 여호와 하나님의 눈이 항상 그 위에 있느니라' 중에서..",
@@ -90,12 +96,6 @@
       "title": "믿음과 소망과 사랑이 있는 성도: 하나님께서 기뻐하시는 성도 3ㅣ 데살로니가전서 1:2-10ㅣ성낙규목사",
       "date": "2026-11-03",
       "url": "https://www.youtube.com/watch?v=GbRVSF_F-h4"
-    },
-    {
-      "id": "36UT-ZTs4Es",
-      "title": "하나님이 기뻐하시는 성도 2 - 은혜있는 성도 (10/25/26 주일설교)",
-      "date": "2026-10-30",
-      "url": "https://www.youtube.com/watch?v=36UT-ZTs4Es"
     }
   ]
 }
