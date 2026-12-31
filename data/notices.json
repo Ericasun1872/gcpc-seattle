@@ -74,6 +74,32 @@
       }
     },
     {
+      "id": "event-christmas-2026",
+      "category": "event",
+      "date": "2026-12-20",
+      "titleKo": "지난 성탄",
+      "titleEn": "Last Christmas",
+      "bodyKo": "지난 성탄 성도 단체 사진입니다. 남성 성탄 성가대가 「고요한 밤」을 불렀습니다.",
+      "bodyEn": "Congregation group photos from last Christmas. The men sang Silent Night (고요한 밤) as a Christmas choir.",
+      "images": [
+        {
+          "src": "img/christmas-2026/mens-choir.jpg",
+          "altKo": "남성 성탄 성가대. 빨간 나비넥타이, 앞줄 산타 모자.",
+          "altEn": "Men’s Christmas choir, red bow ties, Santa hats in front"
+        },
+        {
+          "src": "img/christmas-2026/choir-singing.jpg",
+          "altKo": "성가대가 노래하는 모습. 여성 대열, 자리에 앉은 성도들.",
+          "altEn": "Choir singing (women’s line, congregation seated)"
+        },
+        {
+          "src": "img/christmas-2026/congregation.jpg",
+          "altKo": "지난 성탄 성도 단체 사진.",
+          "altEn": "Large Christmas congregation group"
+        }
+      ]
+    },
+    {
       "id": "bulletin-2026-12-20",
       "category": "bulletin",
       "date": "2026-12-20",
