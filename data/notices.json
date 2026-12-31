@@ -1,5 +1,5 @@
 {
-  "_readme": "Pastor/admin posts only: 공지 (notice), 주보 (bulletin), 행사 (event). No write form, login, comments, or member posting. Add objects to notices[]. Do not invent church news. Fields: category (notice|bulletin|event), date (YYYY-MM-DD), titleKo, titleEn, bodyKo, bodyEn. Optional bulletin object renders a typed front/back 주보 (no phone photos). The newest dated 주보 is this week’s featured issue; older 주보 go to the year/month archive on 소식 automatically — no extra archive field. Optional: image or images[] (site-relative img/... jpg/png/webp/gif, with altKo/altEn) for later clean scans only. Optional link (http/https only; Kakao only if the church provides a URL), linkLabelKo, linkLabelEn. Set sample to true only for how-to cards.",
+  "_readme": "Pastor/admin posts only: 공지 (notice), 주보 (bulletin), 행사 (event). No write form, login, comments, or member posting. Add objects to notices[]. Do not invent church news. Fields: category (notice|bulletin|event), date (YYYY-MM-DD), titleKo, titleEn, bodyKo, bodyEn. Optional bulletin object renders a typed front/back 주보 (no phone photos). The newest dated 주보 is this week’s featured issue; older 주보 go to the year/month archive on 소식 automatically — no extra archive field. Optional: image or images[] (site-relative img/... jpg/png/webp/gif, with altKo/altEn) for later clean scans only. Optional video or videos[] (site-relative img/... mp4/webm, optional poster jpg/png/webp, captionKo/captionEn) for a short pastor-supplied clip — not sermons. Optional link (http/https only; Kakao only if the church provides a URL), linkLabelKo, linkLabelEn. Set sample to true only for how-to cards.",
   "notices": [
     {
       "id": "bulletin-2026-12-27",
@@ -79,8 +79,16 @@
       "date": "2026-12-20",
       "titleKo": "지난 성탄",
       "titleEn": "Last Christmas",
-      "bodyKo": "지난 성탄 성도 단체 사진입니다. 남성 성탄 성가대가 「고요한 밤」을 불렀습니다.",
-      "bodyEn": "Congregation group photos from last Christmas. The men sang Silent Night (고요한 밤) as a Christmas choir.",
+      "bodyKo": "지난 성탄주일 성도 단체 사진입니다. 남성 성가대가 '고요한 밤'을 찬양했습니다.",
+      "bodyEn": "Congregation group photos from last Christmas Sunday. The men’s choir praised with ‘Silent Night.’",
+      "videos": [
+        {
+          "src": "img/christmas-2026/silent-night.mp4",
+          "poster": "img/christmas-2026/silent-night-poster.jpg",
+          "captionKo": "남성 성가대가 '고요한 밤'을 찬양한 영상.",
+          "captionEn": "The men’s choir praising with Silent Night."
+        }
+      ],
       "images": [
         {
           "src": "img/christmas-2026/mens-choir.jpg",
@@ -88,14 +96,25 @@
           "altEn": "Men’s Christmas choir, red bow ties, Santa hats in front"
         },
         {
-          "src": "img/christmas-2026/choir-singing.jpg",
-          "altKo": "성가대가 노래하는 모습. 여성 대열, 자리에 앉은 성도들.",
-          "altEn": "Choir singing (women’s line, congregation seated)"
-        },
-        {
           "src": "img/christmas-2026/congregation.jpg",
-          "altKo": "지난 성탄 성도 단체 사진.",
-          "altEn": "Large Christmas congregation group"
+          "altKo": "지난 성탄주일 성도 단체 사진.",
+          "altEn": "Congregation group photo from last Christmas Sunday"
+        }
+      ]
+    },
+    {
+      "id": "event-thanksgiving-2026",
+      "category": "event",
+      "date": "2026-11-22",
+      "titleKo": "추수감사절 여성 성가대",
+      "titleEn": "Thanksgiving women’s choir",
+      "bodyKo": "추수감사절 여성 성가대",
+      "bodyEn": "Thanksgiving women’s choir",
+      "images": [
+        {
+          "src": "img/thanksgiving-2026/womens-choir.jpg",
+          "altKo": "추수감사절 여성 성가대.",
+          "altEn": "Thanksgiving women’s choir"
         }
       ]
     },

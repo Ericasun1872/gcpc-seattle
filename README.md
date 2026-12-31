@@ -14,7 +14,7 @@ Change `js/church.js` only. Do not invent parking, doors, kids ministry, phone, 
 
 ## Add a notice
 
-Edit `data/notices.json`. Set `category` to `notice`, `bulletin`, or `event`. Delete any labeled sample before publishing real church news. Do not invent posts. Optional `link` is http/https only. Optional `bulletin` object renders a typed front/back 주보 (readable text, not phone photos). Optional `image` or `images` are site-relative paths under `img/` (jpg/png/webp/gif) for a later clean scan only.
+Edit `data/notices.json`. Set `category` to `notice`, `bulletin`, or `event`. Delete any labeled sample before publishing real church news. Do not invent posts. Optional `link` is http/https only. Optional `bulletin` object renders a typed front/back 주보 (readable text, not phone photos). Optional `image` or `images` are site-relative paths under `img/` (jpg/png/webp/gif) for a later clean scan only. Optional `video` or `videos` are site-relative paths under `img/` (mp4/webm) for a short pastor-supplied clip on 소식. Do not host sermons here — sermons stay on YouTube.
 
 The newest dated 주보 is shown in full as this week’s bulletin. Older 주보 are grouped by year and month in an archive on the same 소식 page. Volunteers only add objects to `notices[]` — no extra archive field. Do not add a public write form.
 

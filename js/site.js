@@ -168,6 +168,18 @@
     return value;
   }
 
+  function safeVideoSrc(src) {
+    var value = String(src || "").trim();
+    if (!value || value.indexOf("..") !== -1) return "";
+    if (!/^img\/[A-Za-z0-9._/-]+\.(mp4|webm)$/i.test(value)) return "";
+    return value;
+  }
+
+  function videoMimeType(src) {
+    if (/\.webm$/i.test(src)) return "video/webm";
+    return "video/mp4";
+  }
+
   function noticePhotoList(notice, lang, title) {
     var items = [];
     var seen = {};
@@ -213,6 +225,74 @@
       .join("");
     if (photos.length === 1) return figures;
     return '<div class="notice-photos">' + figures + "</div>";
+  }
+
+  function noticeVideoList(notice, lang, title) {
+    var items = [];
+    var seen = {};
+    function push(item) {
+      if (!item) return;
+      var src = typeof item === "string" ? item : item.src;
+      var safe = safeVideoSrc(src);
+      if (!safe || seen[safe]) return;
+      seen[safe] = true;
+      var captionKo = typeof item === "string" ? notice.videoCaptionKo : item.captionKo;
+      var captionEn = typeof item === "string" ? notice.videoCaptionEn : item.captionEn;
+      var poster =
+        typeof item === "string" ? notice.videoPoster : item.poster;
+      items.push({
+        src: safe,
+        poster: safeImageSrc(poster),
+        caption:
+          lang === "en"
+            ? captionEn || captionKo || title
+            : captionKo || captionEn || title,
+        type: videoMimeType(safe),
+      });
+    }
+    if (Array.isArray(notice.videos)) {
+      notice.videos.forEach(push);
+    }
+    push(notice.video);
+    return items;
+  }
+
+  function noticeVideosHtml(notice, lang, title) {
+    var clips = noticeVideoList(notice, lang, title);
+    if (!clips.length) return "";
+    return clips
+      .map(function (clip) {
+        var posterAttr = clip.poster
+          ? ' poster="' + escapeHtml(clip.poster) + '"'
+          : "";
+        var caption = clip.caption
+          ? "<figcaption>" + escapeHtml(clip.caption) + "</figcaption>"
+          : "";
+        return (
+          '<figure class="notice-video"><video controls playsinline preload="metadata"' +
+          posterAttr +
+          ' aria-label="' +
+          escapeHtml(clip.caption || title) +
+          '"><source src="' +
+          escapeHtml(clip.src) +
+          '" type="' +
+          escapeHtml(clip.type) +
+          '"></video>' +
+          caption +
+          "</figure>"
+        );
+      })
+      .join("");
+  }
+
+  function noticeMediaHtml(notice, lang, title) {
+    var videos = noticeVideosHtml(notice, lang, title);
+    var photos = noticePhotosHtml(notice, lang, title);
+    if (!videos && !photos) return "";
+    if (videos && photos) {
+      return '<div class="notice-media">' + videos + photos + "</div>";
+    }
+    return videos + photos;
   }
 
   function linesHtml(text) {
@@ -532,7 +612,7 @@
         "</a></p>"
       : "";
     var typedBulletin = bulletinHtml(notice, lang);
-    var imageHtml = typedBulletin ? "" : noticePhotosHtml(notice, lang, title);
+    var imageHtml = typedBulletin ? "" : noticeMediaHtml(notice, lang, title);
     var bodyHtml = typedBulletin
       ? typedBulletin
       : '<div class="notice-body">' + formatBody(body) + "</div>";

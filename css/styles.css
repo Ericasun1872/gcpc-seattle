@@ -790,6 +790,37 @@ html[data-season="winter"] .season-caption {
   letter-spacing: -0.02em;
 }
 
+.notice-media {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.2rem 0 1.05rem;
+}
+
+.notice-media .notice-photos,
+.notice-media .notice-photo,
+.notice-media .notice-video {
+  margin: 0;
+}
+
+.notice-video {
+  margin: 0.2rem 0 1.05rem;
+}
+
+.notice-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+  background: #1a1a1a;
+  box-shadow: var(--shadow);
+}
+
+.notice-video figcaption {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
 .notice-photos {
   display: grid;
   gap: 0.75rem;
