@@ -1,5 +1,5 @@
 /**
- * Seasonal watercolor hero.
+ * Seasonal photo hero.
  * Home: slow elegant cycle spring → summer → autumn → winter.
  * Pin a season with ?season=spring|summer|autumn|winter (no cycle).
  * Inner pages follow the pin, or the calendar season.
@@ -18,20 +18,20 @@
   };
   var ALTS = {
     spring: {
-      ko: "수채화: 시애틀 봄, 화사한 벚꽃",
-      en: "Watercolor of a sunny Seattle spring with cherry blossoms",
+      ko: "호수 위 벚꽃과 햇살",
+      en: "Cherry blossoms over a lake in spring sunlight",
     },
     summer: {
-      ko: "수채화: 시애틀 여름, 수국과 장미",
-      en: "Watercolor of a sunny Seattle summer garden with hydrangeas and roses",
+      ko: "호수와 전나무, 멀리 레이니어산",
+      en: "Mount Rainier beyond a lake and evergreens",
     },
     autumn: {
-      ko: "수채화: 시애틀 가을, 국화와 복숭아빛 장미",
-      en: "Watercolor of a warm Seattle autumn garden with chrysanthemums and peaches",
+      ko: "가을 호수, 노란 나무와 햇살",
+      en: "Autumn lake with golden trees and sunbeams",
     },
     winter: {
-      ko: "수채화: 시애틀 겨울, 동백과 겨울 꽃",
-      en: "Watercolor of a light Seattle winter garden with camellias and winter blossom",
+      ko: "눈 덮인 레이니어산과 안개 낀 호수",
+      en: "Snowy Mount Rainier over a misty lake",
     },
   };
 
