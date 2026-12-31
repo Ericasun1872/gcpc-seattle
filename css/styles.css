@@ -1,4 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@800&family=Nanum+Myeongjo:wght@700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@800&display=swap");
+
+@font-face {
+  font-family: "ChosunKm";
+  src: url("../fonts/chosun-km/ChosunKm.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --cream: #f7f1e8;
@@ -16,7 +24,7 @@
   --font: "Pretendard Variable", Pretendard, "Noto Sans KR", system-ui, sans-serif;
   --serif: "Noto Serif KR", "Source Serif 4", Georgia, serif;
   --title-gothic: "Nanum Gothic", "Gothic A1", "Noto Sans KR", "Pretendard Variable", sans-serif;
-  --title-myeongjo: "Nanum Myeongjo", "Noto Serif KR", "Source Serif 4", Georgia, serif;
+  --title-chosun-myeongjo: "ChosunKm", "Noto Serif KR", "Source Serif 4", Georgia, serif;
   --content: 70rem;
   --header-h: 4.25rem;
   --season-image: url("../img/seasons/autumn.jpg");
@@ -156,10 +164,10 @@ a:hover {
 }
 
 .wordmark-ko {
-  font-family: var(--title-myeongjo);
+  font-family: var(--title-gothic);
   font-weight: 800;
   font-size: 1.18rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
   color: var(--navy-deep);
   font-synthesis: none;
 }
@@ -464,7 +472,7 @@ html[data-season="winter"] .season-caption {
 }
 
 .hero h1 {
-  font-family: var(--title-myeongjo);
+  font-family: var(--title-chosun-myeongjo);
   font-size: clamp(2.5rem, 7vw, 4.15rem);
   line-height: 1.18;
   margin: 0 0 0.4rem;
@@ -1032,11 +1040,11 @@ html[data-season="winter"] .season-caption {
 .bulletin-church-ko {
   margin: 0;
   text-align: center;
-  font-family: var(--title-myeongjo);
+  font-family: var(--title-gothic);
   font-size: 1.35rem;
   font-weight: 800;
   color: var(--navy);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   font-synthesis: none;
 }
 
@@ -1305,10 +1313,10 @@ html[data-season="winter"] .season-caption {
 }
 
 .membership-ko {
-  font-family: var(--title-myeongjo);
+  font-family: var(--title-gothic);
   font-weight: 800;
   font-size: 1.2rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
   color: var(--navy-deep);
   margin: 0;
   font-synthesis: none;
