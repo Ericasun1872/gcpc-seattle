@@ -5,8 +5,14 @@
   "channel": "https://www.youtube.com/@gcpc.seattle",
   "displayWindowDays": 30,
   "source": "youtube-rss-playlist",
-  "fetchedAt": "2026-12-30T12:55:40Z",
+  "fetchedAt": "2027-01-01T13:45:52Z",
   "videos": [
+    {
+      "id": "bYN1UCtK6Bk",
+      "title": "2026 12/31 송구영신예배",
+      "date": "2027-01-01",
+      "url": "https://www.youtube.com/watch?v=bYN1UCtK6Bk"
+    },
     {
       "id": "_BlnC0eTMEc",
       "title": "2026 RECAP #시애틀주은혜교회",
@@ -90,12 +96,6 @@
       "title": "성령충만한 성도: 하나님께서 기뻐하시는 성도 4ㅣ에베소서 5: 15-21ㅣ성낙규목사",
       "date": "2026-11-04",
       "url": "https://www.youtube.com/watch?v=FIGl6a5veMY"
-    },
-    {
-      "id": "GbRVSF_F-h4",
-      "title": "믿음과 소망과 사랑이 있는 성도: 하나님께서 기뻐하시는 성도 3ㅣ 데살로니가전서 1:2-10ㅣ성낙규목사",
-      "date": "2026-11-03",
-      "url": "https://www.youtube.com/watch?v=GbRVSF_F-h4"
     }
   ]
 }
